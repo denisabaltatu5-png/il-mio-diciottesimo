@@ -3,7 +3,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Denisa - 18th Birthday</title>
 
 <style>
@@ -15,7 +15,6 @@ body {
   margin: 0;
   background: #ead9d0;
   font-family: Georgia, serif;
-  overflow: hidden;
 }
 
 .screen {
@@ -35,173 +34,98 @@ body {
   position: relative;
   width: 100%;
   max-width: 500px;
-  aspect-ratio: 828 / 1659;
-  overflow: hidden;
+  aspect-ratio: 9 / 16;
 }
 
 .frame img {
-  display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  display: block;
+  object-fit: contain;
 }
 
-/* SIGILLO CLICCABILE */
-.seal {
-  position: absolute;
-  z-index: 5;
-  left: 40%;
-  top: 26%;
-  width: 20%;
-  height: 8%;
-  border: 0;
-  background: transparent;
-  border-radius: 50%;
+#opening {
   cursor: pointer;
 }
 
-/* ANIMAZIONE APERTURA */
-.flap {
+.hotspot {
   position: absolute;
-  z-index: 3;
-  left: 21%;
-  top: 22.5%;
-  width: 58%;
-  height: 14%;
-  background: linear-gradient(
-    135deg,
-    #f5b5c9,
-    #e98eae,
-    #f7c5d5
-  );
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform 0.8s ease;
-  pointer-events: none;
+  top: 44.3%;
+  width: 22%;
+  height: 10%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-#opening.opening .flap {
-  transform: rotateX(180deg);
+.location {
+  left: 24%;
 }
 
-#opening.opening .seal {
-  animation: sealAway 0.6s ease forwards;
+.rsvp {
+  left: 53.5%;
 }
 
-@keyframes sealAway {
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
-#opening.opening {
-  animation: fadeOut 1s ease 0.8s forwards;
-}
-
-@keyframes fadeOut {
-  to {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-
-/* COMPARSA INVITO */
-#invitation.active {
+#opening {
   animation: appear 1s ease;
 }
 
 @keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#invitation.active {
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(25px) scale(.97);
+    transform: scale(.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
-}
-
-/* ICONE CLICCABILI */
-.hotspot {
-  position: absolute;
-  top: 44%;
-  width: 20%;
-  height: 11%;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  z-index: 5;
-}
-
-.location {
-  left: 26%;
-}
-
-.rsvp {
-  left: 56%;
 }
 </style>
 </head>
 
 <body>
 
-<!-- PRIMA SCHERMATA -->
-<section id="opening" class="screen active">
+<section id="opening" class="screen active" onclick="openInvitation()">
   <div class="frame">
-    <img src="IMG_5137.jpeg" alt="Busta rosa">
-
-    <div class="flap"></div>
-
-    <button
-      class="seal"
-      onclick="openInvitation()"
-      aria-label="Apri la busta">
-    </button>
+    <img src="IMG_5137.jpeg" alt="Apri l'invito">
   </div>
 </section>
 
-<!-- SECONDA SCHERMATA -->
 <section id="invitation" class="screen">
   <div class="frame">
+    <img src="IMG_5138.jpeg" alt="Invito al diciottesimo">
 
-    <img src="IMG_5138.jpeg" alt="Invito di Denisa">
+    <a class="hotspot location"
+       href="https://www.google.com/maps/search/?api=1&query=Il+Pomodorino+Localita+Drove+2%2FG+Poggibonsi"
+       target="_blank"
+       aria-label="Apri la posizione"></a>
 
-    <!-- SOLO ICONA LOCATION -->
-    <a
-      class="hotspot location"
-      href="https://www.google.com/maps/search/?api=1&query=Il+Pomodorino+Localita+Drove+2%2FG+Poggibonsi"
-      target="_blank"
-      rel="noopener"
-      aria-label="Apri la posizione">
-    </a>
-
-    <!-- SOLO ICONA CONFERMA -->
-    <a
-      class="hotspot rsvp"
-      href="https://docs.google.com/forms/d/e/1FAIpQLSc4iunsQlvDb6IPdnHy09BPMXMgIF2vbYodmAoGZXCU017cBw/viewform"
-      target="_blank"
-      rel="noopener"
-      aria-label="Conferma la presenza">
-    </a>
-
+    <button class="hotspot rsvp"
+      onclick="openRSVP()"
+      aria-label="Conferma la presenza"></button>
   </div>
 </section>
 
 <script>
 function openInvitation() {
-  const opening = document.getElementById("opening");
-  const invitation = document.getElementById("invitation");
+  document.getElementById("opening").classList.remove("active");
+  document.getElementById("invitation").classList.add("active");
+}
 
-  if (opening.classList.contains("opening")) return;
-
-  opening.classList.add("opening");
-
-  setTimeout(() => {
-    opening.classList.remove("active");
-    invitation.classList.add("active");
-  }, 1500);
+function openRSVP() {
+  window.open(
+    "https://docs.google.com/forms/d/e/1FAIpQLSc4iunsQlvDb6IPdnHy09BPMXMgIF2vbYodmAoGZXCU017cBw/viewform",
+    "_blank"
+  );
 }
 </script>
 
