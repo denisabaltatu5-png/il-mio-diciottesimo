@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Denisa - 18th Birthday</title>
+<title>Il mio diciottesimo</title>
 
 <style>
 * {
@@ -12,119 +13,133 @@
 
 body {
   margin: 0;
-  background: #ead9d0;
-  font-family: Georgia, serif;
-}
-
-.screen {
-  display: none;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  justify-content: center;
-  align-items: center;
-}
-
-.screen.active {
+  background: #f8edf1;
   display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.frame {
+.container {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  aspect-ratio: 9 / 16;
+  max-width: 480px;
+  aspect-ratio: 828 / 1659;
+  overflow: hidden;
 }
 
-.frame img {
+.invitation {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: fill;
   display: block;
-  object-fit: contain;
+  transition: opacity 1.1s ease-in-out;
 }
 
-#opening {
-  cursor: pointer;
+#closed {
+  opacity: 1;
+  z-index: 2;
 }
 
-.hotspot {
+#opened {
+  opacity: 0;
+  z-index: 1;
+}
+
+.container.is-open #closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.container.is-open #opened {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Area invisibile sul sigillo */
+.seal {
   position: absolute;
-  top: 44.3%;
-  width: 22%;
-  height: 10%;
+  z-index: 5;
+  left: 40%;
+  top: 26%;
+  width: 20%;
+  height: 8%;
   border: 0;
   background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Collegamenti sulle sole icone */
+.hotspot {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .location {
   left: 24%;
+  top: 44.3%;
+  width: 13%;
+  height: 9%;
 }
 
 .rsvp {
   left: 53.5%;
-}
-
-#opening {
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-#invitation.active {
-  animation: reveal 1s ease;
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  top: 44.3%;
+  width: 13%;
+  height: 9%;
 }
 </style>
 </head>
 
 <body>
 
-<section id="opening" class="screen active" onclick="openInvitation()">
-  <div class="frame">
-    <img src="IMG_5137.jpeg" alt="Apri l'invito">
-  </div>
-</section>
+<div class="container" id="invitation">
 
-<section id="invitation" class="screen">
-  <div class="frame">
-    <img src="IMG_5138.jpeg" alt="Invito al diciottesimo">
+  <img
+    src="IMG_5137.jpeg"
+    class="invitation"
+    id="closed"
+    alt="Busta chiusa"
+  >
 
-    <a class="hotspot location"
-       href="https://www.google.com/maps/search/?api=1&query=Il+Pomodorino+Localita+Drove+2%2FG+Poggibonsi"
-       target="_blank"
-       aria-label="Apri la posizione"></a>
+  <img
+    src="IMG_5138.jpeg"
+    class="invitation"
+    id="opened"
+    alt="Invito al diciottesimo"
+  >
 
-    <button class="hotspot rsvp"
-      onclick="openRSVP()"
-      aria-label="Conferma la presenza"></button>
-  </div>
-</section>
+  <button
+    class="seal"
+    aria-label="Apri l'invito"
+    onclick="openInvitation()">
+  </button>
+
+  <a
+    class="hotspot location"
+    href="https://www.google.com/maps/search/?api=1&query=Il+Pomodorino+Localita+Drove+2%2FG+Poggibonsi"
+    target="_blank"
+    aria-label="Apri la posizione">
+  </a>
+
+  <a
+    class="hotspot rsvp"
+    href="https://docs.google.com/forms/d/e/1FAIpQLSc4iunsQlvDb6IPdnHy09BPMXMgIF2vbYodmAoGZXCU017cBw/viewform"
+    target="_blank"
+    aria-label="Conferma la presenza">
+  </a>
+
+</div>
 
 <script>
 function openInvitation() {
-  document.getElementById("opening").classList.remove("active");
-  document.getElementById("invitation").classList.add("active");
-}
-
-function openRSVP() {
-  window.open(
-    "https://docs.google.com/forms/d/e/1FAIpQLSc4iunsQlvDb6IPdnHy09BPMXMgIF2vbYodmAoGZXCU017cBw/viewform",
-    "_blank"
-  );
+  document.getElementById("invitation").classList.add("is-open");
 }
 </script>
 
