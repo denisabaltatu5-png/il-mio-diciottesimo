@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denisa - 18th Birthday</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ead9d0;
+  font-family: Georgia, serif;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 9 / 16;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+#opening {
+  cursor: pointer;
+}
+
+.hotspot {
+  position: absolute;
+  top: 44.3%;
+  width: 22%;
+  height: 10%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.location {
+  left: 24%;
+}
+
+.rsvp {
+  left: 53.5%;
+}
+
+#opening {
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#invitation.active {
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="opening" class="screen active" onclick="openInvitation()">
+  <div class="frame">
+    <img src="IMG_5137.jpeg" alt="Apri l'invito">
+  </div>
+</section>
+
+<section id="invitation" class="screen">
+  <div class="frame">
+    <img src="IMG_5138.jpeg" alt="Invito al diciottesimo">
+
+    <a class="hotspot location"
+       href="https://www.google.com/maps/search/?api=1&query=Il+Pomodorino+Localita+Drove+2%2FG+Poggibonsi"
+       target="_blank"
+       aria-label="Apri la posizione"></a>
+
+    <button class="hotspot rsvp"
+      onclick="openRSVP()"
+      aria-label="Conferma la presenza"></button>
+  </div>
+</section>
+
+<script>
+function openInvitation() {
+  document.getElementById("opening").classList.remove("active");
+  document.getElementById("invitation").classList.add("active");
+}
+
+function openRSVP() {
+  window.open(
+    "https://docs.google.com/forms/d/e/1FAIpQLSc4iunsQlvDb6IPdnHy09BPMXMgIF2vbYodmAoGZXCU017cBw/viewform",
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
